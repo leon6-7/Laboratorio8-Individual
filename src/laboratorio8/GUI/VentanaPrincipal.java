@@ -29,8 +29,18 @@ public class VentanaPrincipal extends JFrame{
     
     gbc.gridx=0;
     gbc.gridy=0;
-    gbc.insets = new Insets(8, 10, 8, 10);
     
+    gbc.weightx=1;
+    gbc.anchor=GridBagConstraints.WEST;
+    JLabel titulo = new JLabel("Reproductor De Musica");
+    titulo.setFont(defFont);
+    contenedor.add(titulo, gbc);
+    
+    
+    
+    gbc.gridy++;
+    gbc.weightx=0;
+    gbc.anchor=GridBagConstraints.CENTER;
     left = new JPanel();
     contenedor.add(left, gbc);
     crearLeft();
@@ -54,7 +64,7 @@ public class VentanaPrincipal extends JFrame{
                 
         gbc.gridy++;
         JPanel img = new JPanel();
-        img.setPreferredSize(new Dimension (200,200));
+        img.setPreferredSize(new Dimension (300,300));
         img.setOpaque(true);
         img.setBackground(Color.white);
         left.add(img, gbc);
@@ -65,12 +75,14 @@ public class VentanaPrincipal extends JFrame{
         dur.setBackground(Color.black);   
         left.add(dur, gbc);
         gbc.gridy++;
-       gbc.weightx = 1.0; // Claims extra horizontal space so the grid isn't centered
-        gbc.anchor = GridBagConstraints.WEST; // Pins the component to the left edge
+        gbc.weightx = 1.0; 
+        gbc.anchor = GridBagConstraints.WEST; 
         JLabel duration = new JLabel("0:00");
         left.add(duration, gbc);
         
         gbc.gridy++;
+        gbc.weightx=0;
+        gbc.anchor=GridBagConstraints.CENTER;
         JPanel controlsPanel = new JPanel(new FlowLayout(FlowLayout.CENTER, 15, 0));
         controlsPanel.setOpaque(false);
 
