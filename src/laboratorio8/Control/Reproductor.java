@@ -67,7 +67,18 @@ public class Reproductor {
         return actual; 
     }
     
+    public boolean estaReproduciendo() {
+        return clip != null && clip.isRunning();
+    }
+    
     public double progreso(){
         return clip == null ? 0 : clip.getMicrosecondPosition() / 1000000.0; 
     }
+    
+    // Envia una fraccion del length, este es un fix para que mi JProgressBar se actualize correctamente
+    public double fraccion() {
+    if (clip == null || clip.getFrameLength() <= 0) return 0;
+    
+    return clip.getFramePosition() / (double) clip.getFrameLength();
+}
 }

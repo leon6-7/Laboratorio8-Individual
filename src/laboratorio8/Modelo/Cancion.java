@@ -38,7 +38,10 @@ public class Cancion {
     public String getRuta(){
         return ruta; 
     }
-    public String toString(){ 
-        return nombre + " - " + artista;
-    }
+    
+    @Override
+    public String toString() {
+    int t = (int) duracion;
+    return nombre + " | " + artista + " | " + String.format("%d:%02d", t / 60, t % 60);
+}
 }
